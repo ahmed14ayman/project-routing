@@ -2,26 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Resources\PostResource;
+use App\Http\Resources\PostResources;
 use App\Models\Post;
 use Illuminate\Http\Request;
-use Illuminate\Routing\Controllers\HasMiddleware;
-use Illuminate\Routing\Controllers\Middleware;
 
-class PostApiController extends Controller implements HasMiddleware
+class PostApiController extends Controller
 {
-    public static function middleware(): array 
-    {
-        return [
-            new Middleware('auth:sanctum',except: ['index',])
-        ];
-    }
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-       return PostResource::collection(Post::orderBy('created_at','desc')->get());
+        return PostResources::collection(Post::all());
     }
 
     /**
@@ -29,20 +21,15 @@ class PostApiController extends Controller implements HasMiddleware
      */
     public function store(Request $request)
     {
-        $post = new Post;
-        $post->user_id = $request->user()->id;
-        $post->title = $request->title;
-        $post->content = $request->content;
-        $post->save();
-        return new PostResource($post);
+        //
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Post $post)
+    public function show(string $id)
     {
-        return new PostResource($post);
+        //
     }
 
     /**
