@@ -12,6 +12,10 @@ function loginUser(){
     outputDiv.innerHTML = 'user is logged in';
 }
 function showPost(id){
+    axios.get('api/posts/'+id)
+        .then(response => {
+            
+        })
      outputDiv.innerHTML = "showPost " + id;
 }
 function editPost(id){
@@ -37,8 +41,20 @@ loginButton.addEventListener('click',function(){
 
 getPostsButton.addEventListener('click',function(){
     outputDiv.innerHTML = '<h1>Posts:</h1>';
-    Axios.
-    outputDiv.innerHTML += post('post title',10);
+    axios.get('/api/posts')
+        .then(response => {
+            return response.data.data
+        })
+        .then(posts =>{
+            posts.forEach(post_item => {
+                outputDiv.innerHTML += post(post_item.title,post_item.id)
+            })
+        })
+        .catch(error => {
+            console.error('Get posts error:',error);
+            outputDiv.innerHTML = '<p>Error fetching posts. Please try again.</p>';
+        })
+    
 })
 
 

@@ -13,7 +13,7 @@ class PostApiController extends Controller
      */
     public function index()
     {
-        return PostResources::collection(Post::all());
+        return PostResources::collection(Post::orderby('created_at','desc')->get());
     }
 
     /**
@@ -27,9 +27,10 @@ class PostApiController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Post $post)
     {
-        //
+        return PostResources::collection(Post::where()->first);
+        
     }
 
     /**
