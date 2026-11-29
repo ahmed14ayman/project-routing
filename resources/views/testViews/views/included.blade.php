@@ -1,0 +1,1 @@
+<p>from included file: {{ $version }} {{ $status }}</p>
