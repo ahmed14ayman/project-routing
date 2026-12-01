@@ -6,15 +6,20 @@ use App\Http\Resources\PostResources;
 use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
-use Override;
+use Illuminate\Routing\Controllers\Middleware;
+
 
 class PostApiController extends Controller implements HasMiddleware
 {
     
-    public static function middleware()
+    public static function middleware() : array 
     {
-        
+        return [
+            new Middleware('auth:sanctum',except: ['index',])
+        ];
     }
+
+   
     /**
      * Display a listing of the resource.
      */
