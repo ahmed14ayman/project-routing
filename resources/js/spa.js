@@ -12,6 +12,14 @@ import {editPostForm} from './spa-html.js';
 
 function loginUser(){
     const formData = new FormData(document.getElementById('loginForm'));
+    axios.post('/login',formData)
+    .then(response => {
+        console.log(response);
+    })
+    .catch(error => {
+        console.error('login error:',error);
+        outputDiv.innerHTML = `<p>Error login. Please try again.${error} </p>`;
+    })
     
 }
 function showPost(id){
