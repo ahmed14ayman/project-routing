@@ -14,11 +14,11 @@ function loginUser(){
     const formData = new FormData(document.getElementById('loginForm'));
     axios.post('/login',formData)
     .then(response => {
-        console.log(response);
+        outputDiv.innerHTML = `user is logged in`
     })
     .catch(error => {
         console.error('login error:',error);
-        outputDiv.innerHTML = `<p>Error login. Please try again.${error} </p>`;
+        outputDiv.innerHTML = `<p>Error login. Please try again.${error.response.data.message} </p>`;
     })
     
 }
