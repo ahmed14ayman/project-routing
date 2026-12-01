@@ -10,3 +10,6 @@ Route::get('/user', function (Request $request) {
 
 Route::apiResource('posts', PostApiController::class); // insomnia/postman: http://127.0.0.1:8080/api/posts
 
+Route::get('spa-auth',function(){ //http://127.0.0.1:8080/api/spa-auth
+    return view('testViews.spa-auth.index');
+});

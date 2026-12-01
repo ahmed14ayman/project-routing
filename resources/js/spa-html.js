@@ -27,7 +27,7 @@ export const addPostForm = `
         <label for="content">Content</label>
         <input type="text" name="content" id="content">
 
-        <button id="submitPostButton" type="submit">Submit</button>
+        <button type="button" id="submitPostButton" >Submit</button>
     </form>
 `
 
@@ -38,6 +38,6 @@ export const editPostForm = `
         <label for="content">Content</label>
         <input type="text" name="content" id="content">
 
-        <button id="submitEdtiButton" type="submit">Submit</button>
+        <button type="button" id="submitEdtiButton" type="button">Submit</button>
     </form>
 `

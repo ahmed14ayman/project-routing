@@ -34,8 +34,11 @@ class PostApiController extends Controller implements HasMiddleware
     public function store(Request $request)
     {
         $post = new Post;
-        $post->user_id = $request->user->id();
-        // $post->title = $request->
+        $post->user_id = $request->user()->id;
+        $post->title = $request->title;
+        $post->content = $request->content;
+        $post->save();
+        return new PostResources($post);
         
     }
     /**

@@ -3,7 +3,7 @@ const loginButton = document.getElementById('loginButton');
 const getPostsButton = document.getElementById('getPostsButton');
 const addPostButton = document.getElementById('addPostButton');
 
-import axios, { Axios } from 'axios';
+import axios from 'axios';
 import {loginForm} from './spa-html.js';
 import {post} from './spa-html.js';
 import {addPostForm} from './spa-html.js';
@@ -16,23 +16,22 @@ function loginUser(){
     .then(response => {
         outputDiv.innerHTML = `user is logged in`
     })
-    .catch(error => {
-        console.error('login error:',error);
-        outputDiv.innerHTML = `<p>Error login. Please try again.${error.response.data.message} </p>`;
+    .catch(error =>{
+        outputDiv.innerHTML = `<p>Error login. Please try again. ${error.response.data.message} </p>`;
     })
     
 }
 function showPost(id){
-    axios.get('api/posts/'+id)
+    axios.get('/api/posts/'+id)
         .then(response => {
             return response.data.data
         })
         .then(post => {
-            outputDiv.innerHTML = `<h3>${post.title}</h3>`;
+            outputDiv.innerHTML = `<h2>${post.title}</h2>`;
             outputDiv.innerHTML += `<p>${post.content}</p>`;
         })
          .catch(error => {
-            console.error('Get post error:',error);
+            console.error('Show post error:',error);
             outputDiv.innerHTML = '<p>Error fetching post. Please try again.</p>';
         })
      
@@ -50,7 +49,7 @@ function addPost(){
     const formData = new FormData(document.getElementById('addPostForm'))
     axios.post('/api/posts',formData)
         .then(response=>{
-            console.log(response);
+            
             getPostsButton.click();
         })
         .catch(error=>{
@@ -62,6 +61,7 @@ function addPost(){
 
 
 loginButton.addEventListener('click',function(){
+    axios.get('/sanctum/csrf-cookie').then(response => console.log(response));
     outputDiv.innerHTML = loginForm 
     document.getElementById('submitLogin').addEventListener('click',function(){
         loginUser()
@@ -87,7 +87,7 @@ getPostsButton.addEventListener('click',function(){
 })
 
 
-document.body.addEventListener('click',function(){
+document.body.addEventListener('click',function(event){
     if(event.target.tagName === 'A' && event.target.hasAttribute('data-id')){
         const postId = event.target.getAttribute('data-id');
         if (event.target.id === 'show'){
@@ -108,7 +108,7 @@ document.body.addEventListener('click',function(){
 
 addPostButton.addEventListener('click',function(){
     outputDiv.innerHTML = addPostForm
-    const submitPostButton = document.getElementById('submitPostButton').addEventListener('click',function(){
+    document.getElementById('submitPostButton').addEventListener('click',function(){
         addPost();
     })
 })

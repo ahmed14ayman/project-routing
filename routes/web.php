@@ -2392,9 +2392,6 @@ Route::post('login-manually-post',function(Request $request){
 
 //comment before start
 
-Route::get('spa-auth',function(){ //http://127.0.0.1:8080/spa-auth
-    return view('testViews.spa-auth.index');
-});
 
 
 
