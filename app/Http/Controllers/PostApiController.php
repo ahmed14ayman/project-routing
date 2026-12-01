@@ -21,9 +21,11 @@ class PostApiController extends Controller
      */
     public function store(Request $request)
     {
+        $post = new Post;
+        $post->user_id = $request->user->id();
+        // $post->title = $request->
         
     }
-
     /**
      * Display the specified resource.
      */

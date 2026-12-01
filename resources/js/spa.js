@@ -11,7 +11,8 @@ import {editPostForm} from './spa-html.js';
 
 
 function loginUser(){
-    outputDiv.innerHTML = 'user is logged in';
+    const formData = new FormData(document.getElementById('loginForm'));
+    
 }
 function showPost(id){
     axios.get('api/posts/'+id)
