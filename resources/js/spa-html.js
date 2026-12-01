@@ -32,7 +32,7 @@ export const addPostForm = `
 `
 
 export const editPostForm = `
-    <form id="edtiPostForm">
+    <form id="editPostForm">
         <label for="title">Title</label>
         <input type="text" name="title" id="title">
         <label for="content">Content</label>

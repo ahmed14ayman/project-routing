@@ -53,16 +53,30 @@ class PostApiController extends Controller implements HasMiddleware
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Post $post)
     {
-        
+        if($request->user()->id !== $post->user_id ){
+            return response()->json([
+                'error'=>'You can only edit your own posts.'
+                ],403);
+        }
+
+       $post->update($request->only(['title','content']));
+
+        return  new PostResources($post);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Request $request, Post $post)
     {
-        //
+        if($request->user()->id !== $post->user_id){
+            return response()->json([
+                'error'=>'You can only delete your own posts.'
+                ],403);
+        }
+        $post->delete();
+        return response()->json(null,204);
     }
 }

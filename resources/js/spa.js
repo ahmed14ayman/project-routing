@@ -37,12 +37,42 @@ function showPost(id){
      
 }
 function editPost(id){
+    const updatedPostData = new FormData(document.getElementById('editPostForm'));
+    updatedPostData.append('_method','PUT');
+    axios.post('/api/posts/'+id,updatedPostData)
+        .then(updatedPostData => {
+            getPostsButton.click();
+        })
+        .catch(error => {
+        console.error('Update post error:', error);
+
+        if (error.response) {
+            outputDiv.innerHTML = `
+                <p>${error.response.data.error || 'Something went wrong.'}</p>
+            `;
+        } else {
+            outputDiv.innerHTML = '<p>Network error. Please try again.</p>';
+        } });
+
     
 
     
 }
 function deletePost(id){
-    outputDiv.innerHTML = 'deletePost';
+    axios.delete('/api/posts/'+id)
+        .then(response => {
+            getPostsButton.click();
+        }) 
+        .catch(error => {
+        console.error('delete post error:', error);
+
+        if (error.response) {
+            outputDiv.innerHTML = `
+                <p>${error.response.data.error || 'Error deleting post. Please try again.'}</p>
+            `;
+        } else {
+            outputDiv.innerHTML = '<p>Network error. Please try again.</p>';
+        } });
     
 }
 function addPost(){
