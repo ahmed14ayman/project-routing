@@ -21,7 +21,7 @@ class PostApiController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        
     }
 
     /**

@@ -38,7 +38,16 @@ function deletePost(id){
     
 }
 function addPost(){
-    FormData 
+    const formData = new FormData(document.getElementById('addPostForm'))
+    axios.post('/api/posts',formData)
+        .then(response=>{
+            console.log(response);
+            getPostsButton.click();
+        })
+        .catch(error=>{
+            console.error('Add Post error:',error);
+            outputDiv.innerHTML = '<p>Error adding post. Please try again.</p>';
+        }) 
     
 }
 
