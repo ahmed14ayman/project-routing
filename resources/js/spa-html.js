@@ -30,3 +30,14 @@ export const addPostForm = `
         <button id="submitPostButton" type="submit">Submit</button>
     </form>
 `
+
+export const editPostForm = `
+    <form id="edtiPostForm">
+        <label for="title">Title</label>
+        <input type="text" name="title" id="title">
+        <label for="content">Content</label>
+        <input type="text" name="content" id="content">
+
+        <button id="submitEdtiButton" type="submit">Submit</button>
+    </form>
+`

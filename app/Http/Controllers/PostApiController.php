@@ -29,7 +29,7 @@ class PostApiController extends Controller
      */
     public function show(Post $post)
     {
-        return PostResources::collection(Post::where()->first);
+        return new PostResources($post);
         
     }
 
@@ -38,7 +38,7 @@ class PostApiController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        
     }
 
     /**

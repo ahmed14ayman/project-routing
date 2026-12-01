@@ -7,6 +7,8 @@ import axios, { Axios } from 'axios';
 import {loginForm} from './spa-html.js';
 import {post} from './spa-html.js';
 import {addPostForm} from './spa-html.js';
+import {editPostForm} from './spa-html.js';
+
 
 function loginUser(){
     outputDiv.innerHTML = 'user is logged in';
@@ -14,12 +16,21 @@ function loginUser(){
 function showPost(id){
     axios.get('api/posts/'+id)
         .then(response => {
-            
+            return response.data.data
         })
-     outputDiv.innerHTML = "showPost " + id;
+        .then(post => {
+            outputDiv.innerHTML = `<h3>${post.title}</h3>`;
+            outputDiv.innerHTML += `<p>${post.content}</p>`;
+        })
+         .catch(error => {
+            console.error('Get post error:',error);
+            outputDiv.innerHTML = '<p>Error fetching post. Please try again.</p>';
+        })
+     
 }
 function editPost(id){
-    outputDiv.innerHTML = 'editPost';
+    
+
     
 }
 function deletePost(id){
@@ -27,7 +38,7 @@ function deletePost(id){
     
 }
 function addPost(){
-    outputDiv.innerHTML = 'addPost';
+    FormData 
     
 }
 
@@ -65,7 +76,10 @@ document.body.addEventListener('click',function(){
             showPost(postId);
         }
         else if (event.target.id === 'edit'){
-            editPost(postId);
+            outputDiv.innerHTML = editPostForm ;
+            document.getElementById('submitEdtiButton').addEventListener('click',function(){
+                editPost(postId)
+            })
         }
         else if (event.target.id === 'delete'){
             deletePost(postId);
