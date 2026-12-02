@@ -67,9 +67,14 @@ class PostApiController extends Controller implements HasMiddleware
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Post $post)
+    public function destroy(Request $request, Post $post)
     {
+        if ($request->user()->id !== $post->user_id) {
+        return response()->json([
+            'message' => 'You can delete your post only'
+        ], 403);
+    }
         $post->delete();
-        return new PostResource($post);
+        return response()->noContent();
     }
 }

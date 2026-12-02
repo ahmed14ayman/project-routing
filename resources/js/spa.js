@@ -1,7 +1,7 @@
 const loginButton = document.getElementById('loginButton');
 const getPostsButton = document.getElementById('getPostsButton');
 const addPostButton = document.getElementById('addPostButton');
-const outputDev = document.getElementById('output');
+const outputDiv = document.getElementById('output');
 import axios from 'axios';
 import {loginForm} from './spa-html';
 import {post} from './spa-html';
@@ -13,11 +13,11 @@ function loginUser(){
     console.log(formData)
     axios.post('/login',formData)
         .then(response =>{
-            outputDev.innerHTML = 'user is logged in '
+            outputDiv.innerHTML = 'user is logged in '
         })
         .catch(error =>{
             console.log(error)
-            outputDev.innerHTML = `<h4>something went wrong ! ${error.message} </h4>`
+            outputDiv.innerHTML = `<h4>something went wrong ! ${error.message} </h4>`
         })
     
     
@@ -29,12 +29,12 @@ function showPost(id){
                 return response.data.data
         })
         .then(post =>{
-            outputDev.innerHTML = `<h2>${post.title}</h2>
+            outputDiv.innerHTML = `<h2>${post.title}</h2>
             <p>${post.content}</p> `
         })
         .catch(error =>{
             console.log(error)
-            outputDev.innerHTML = 'something went wrong'
+            outputDiv.innerHTML = 'something went wrong'
         })
 }
 
@@ -47,7 +47,7 @@ function editPost(id){
         })
         .catch(error=>{
             console.log(error.response.data)
-            outputDev.innerHTML = `somthing went wrong .`+error.response.data.message
+            outputDiv.innerHTML = `somthing went wrong .`+error.response.data.message
         })
         
     }
@@ -60,46 +60,48 @@ function deletePost(id){
         }) 
         .catch(error=>{
             console.log(error.response.data)
-            outputDev.innerHTML = `somthing went wrong .`+error.response.data.message
+            outputDiv.innerHTML = `somthing went wrong .`+error.response.data.message
         })
 }
 
-function addPost(){
-    const formData = new FormData(document.getElementById('addPostForm'));
+    function addPost(){
+    const formData = new FormData(document.getElementById('addPostForm'))
     axios.post('/api/posts',formData)
-        .then(response =>{
+        .then(response=>{
+            
             getPostsButton.click();
-        }) 
-          .catch(error=>{
+        })
+        .catch(error=>{
             console.error('Add Post error:',error);
             outputDiv.innerHTML = '<p>Error adding post. Please try again.</p>';
         }) 
-    }
+    
+}
     
         
 
 
 loginButton.addEventListener('click',function(){
-    outputDev.innerHTML = loginForm ;
+    outputDiv.innerHTML = loginForm ;
     document.getElementById('submitLogin').addEventListener('click',function(){
         loginUser();
     })
 });
 
 getPostsButton.addEventListener('click',function(){
-    outputDev.innerHTML = '<h2>Posts . . . </h2>';
+    outputDiv.innerHTML = '<h2>Posts . . . </h2>';
     axios.get('/api/posts')
     .then($response =>{
         return $response.data.data
     })
     .then(posts =>{
         posts.forEach(post_item => {
-            outputDev.innerHTML += post(post_item.title,post_item.id)
+            outputDiv.innerHTML += post(post_item.title,post_item.id)
         });
     })
     .catch($error =>{
         console.log($error)
-        outputDev.innerHTML = '<h4>something went wrong !</h4>'
+        outputDiv.innerHTML = '<h4>something went wrong !</h4>'
     })
 
     
@@ -111,7 +113,7 @@ document.body.addEventListener('click',function(event){
             showPost(id);
         }
         else if(event.target.id === 'edit'){
-            outputDev.innerHTML = editPostForm ;
+            outputDiv.innerHTML = editPostForm ;
             document.getElementById('submitEdtiButton').addEventListener('click',function(){
                 editPost(id)
             })
@@ -125,7 +127,7 @@ document.body.addEventListener('click',function(event){
 })
 
 addPostButton.addEventListener('click',function(){
-    outputDev.innerHTML = addPostForm ;
+    outputDiv.innerHTML = addPostForm ;
     document.getElementById('submitPostButton').addEventListener('click',function(){
         addPost();
     })
