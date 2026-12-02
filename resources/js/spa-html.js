@@ -13,9 +13,9 @@ export const loginForm = `
 export const post = (post_title,post_id) => `
     <p>
         ${post_title}
-        <a data-id="${post_id}" style="cursor:pointer;color:blue">show</a>
-        <a data-id="${post_id}" style="cursor:pointer;color:green;">edit</a> 
-        <a data-id="${post_id}" style="cursor: pointer;color: red;">delete</a>
+        <a data-id="${post_id}" id="show" style="cursor:pointer;color:blue">show</a>
+        <a data-id="${post_id}" id="edit" style="cursor:pointer;color:green;">edit</a> 
+        <a data-id="${post_id}" id="delete" style="cursor: pointer;color: red;">delete</a>
     </p>
 `
 
