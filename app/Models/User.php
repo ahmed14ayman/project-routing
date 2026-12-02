@@ -14,12 +14,13 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+use Laravel\Sanctum\HasApiTokens;
 use League\Flysystem\UnixVisibility\PortableVisibilityConverter;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, TwoFactorAuthenticatable;
+    use HasFactory, Notifiable, TwoFactorAuthenticatable, HasApiTokens;
 
     /**
      * The attributes that are mass assignable.
@@ -74,12 +75,12 @@ class User extends Authenticatable
         );
     }
 
-    protected function password(): Attribute 
-    {
-        return Attribute::make(
-            set: fn(string $value) => Hash::make($value) // set: A mutator transforms an Eloquent attribute value when it is set
-        );
-    }
+    // protected function password(): Attribute 
+    // {
+    //     return Attribute::make(
+    //         set: fn(string $value) => Hash::make($value) // set: A mutator transforms an Eloquent attribute value when it is set
+    //     );
+    // }
 
     /**
      * Get the user's initials
