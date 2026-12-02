@@ -22,7 +22,7 @@ class PostApiController extends Controller implements HasMiddleware
      */
     public function index()
     {
-        return PostResource::collection(Post::orderBy('created_at',)->get());
+        return PostResource::collection(Post::orderBy('created_at','desc')->get());
         
     }
 
@@ -37,6 +37,7 @@ class PostApiController extends Controller implements HasMiddleware
         $post->content = $request->content;
         $post->save();
         return new PostResource($post); 
+        
     }
 
     /**
@@ -58,6 +59,7 @@ class PostApiController extends Controller implements HasMiddleware
             'message' => 'You can update your post only'
         ], 403);
         }
+        $post->update()
     }
 
     /**
