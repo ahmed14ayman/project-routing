@@ -61,7 +61,7 @@ function addPost(){
     const formData = new FormData(document.getElementById('addPostForm'));
     axios.post('/api/posts',formData)
         .then(response =>{
-            getPostsButton.click();
+            // getPostsButton.click();
         }) 
           .catch(error=>{
             console.error('Add Post error:',error);
