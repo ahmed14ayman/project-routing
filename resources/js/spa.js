@@ -33,12 +33,15 @@ loginButton.addEventListener('click',function(){
 });
 
 getPostsButton.addEventListener('click',function(){
+    outputDev.innerHTML = '<h2>Posts . . . </h2>';
     axios.get('/api/posts')
     .then($response =>{
-        console.log($response.data)
+        return $response.data
     })
-    .then($posts =>{
-        console.log($posts)
+    .then(posts =>{
+        posts.forEach(post_item => {
+            outputDev.innerHTML += post(post_item.title,post_item.id)
+        });
     })
     .catch($error =>{
         console.log($error)

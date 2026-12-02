@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Post;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class PostApiController extends Controller
+class PostApiController extends Controller implements HasMiddleware
 {
+    public function 
     /**
      * Display a listing of the resource.
      */
