@@ -8,7 +8,10 @@ import {addPostForm} from './spa-html';
 import {editPostForm} from './spa-html';
 
 function loginUser(){
-    outputDev.innerHTML = 'user is logged in'
+    const formData = new FormData(document.getElementById('loginForm'));
+    console.log(formData.formData)
+    
+    
 }
 
 function showPost(id){
@@ -45,6 +48,7 @@ getPostsButton.addEventListener('click',function(){
     })
     .catch($error =>{
         console.log($error)
+        outputDev.innerHTML = '<h4>something went wrong !</h4>'
     })
 
     
