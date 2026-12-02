@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\PostResource;
 use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
@@ -20,7 +21,8 @@ class PostApiController extends Controller implements HasMiddleware
      */
     public function index()
     {
-        return Post::orderBy('created_at')->get();
+        return PostResource::collection(Post::orderBy('created_at',)->get());
+        
     }
 
     /**
@@ -36,7 +38,7 @@ class PostApiController extends Controller implements HasMiddleware
      */
     public function show(string $id)
     {
-        //
+        
     }
 
     /**

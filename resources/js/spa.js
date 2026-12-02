@@ -9,13 +9,24 @@ import {editPostForm} from './spa-html';
 
 function loginUser(){
     const formData = new FormData(document.getElementById('loginForm'));
-    console.log(formData.formData)
+    console.log(formData)
+    axios.post('/login',formData)
+        .then(response =>{
+            outputDev.innerHTML = 'user is logged in '
+        })
+        .catch(error =>{
+            console.log(error)
+            outputDev.innerHTML = `<h4>something went wrong ! ${error.message} </h4>`
+        })
     
     
 }
 
 function showPost(id){
-    outputDev.innerHTML = 'show '+id;
+    axios.get('api/posts/'+id)
+        .then(response =>{
+
+        })
 }
 function editPost(id){
     outputDev.innerHTML = 'edit '+id;
@@ -39,7 +50,7 @@ getPostsButton.addEventListener('click',function(){
     outputDev.innerHTML = '<h2>Posts . . . </h2>';
     axios.get('/api/posts')
     .then($response =>{
-        return $response.data
+        return $response.data.data
     })
     .then(posts =>{
         posts.forEach(post_item => {
