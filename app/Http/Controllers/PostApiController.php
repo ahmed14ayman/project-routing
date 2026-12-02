@@ -12,7 +12,7 @@ class PostApiController extends Controller
      */
     public function index()
     {
-        return Post::all()->sortByDesc('created_at');
+        return Post::orderBy('created_at')->get();
     }
 
     /**
