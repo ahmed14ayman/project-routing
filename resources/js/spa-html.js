@@ -25,7 +25,7 @@ export const addPostForm = `
         <label for="title">Title</label>
         <input type="text" name="title" id="title">
         <label for="content">Content</label>
-        <input type="text" name="content" id="content">
+        <textarea id="content" name="content"></textarea>
 
         <button type="button" id="submitPostButton" >Submit</button>
     </form>

@@ -1,0 +1,634 @@
+/* =========================================
+   1. ROOT VARIABLES
+========================================= */
+
+:root {
+    color-scheme: dark;
+
+    --primary: #818cf8;
+    --primary-hover: #6366f1;
+    --primary-soft: rgba(129, 140, 248, 0.12);
+
+    --background: #080d1a;
+    --surface: #111827;
+    --surface-light: #1a2436;
+    --surface-hover: #202d42;
+
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    --border: #273449;
+
+    --success: #34d399;
+    --success-bg: rgba(52, 211, 153, 0.12);
+
+    --danger: #fb7185;
+    --danger-bg: rgba(251, 113, 133, 0.12);
+
+    --warning: #fbbf24;
+    --warning-bg: rgba(251, 191, 36, 0.12);
+
+    --radius: 12px;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================
+   2. GLOBAL RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: var(--background);
+}
+
+body {
+    min-height: 100vh;
+    padding: 40px;
+
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+
+    background: var(--background) !important;
+    color: var(--text-primary) !important;
+}
+
+
+/* =========================================
+   3. TYPOGRAPHY
+========================================= */
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary) !important;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+}
+
+h2 {
+    font-size: 25px;
+}
+
+h3 {
+    font-size: 20px;
+}
+
+p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+small {
+    color: var(--text-muted);
+}
+
+
+/* =========================================
+   4. MAIN BUTTONS
+========================================= */
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: var(--primary) !important;
+    color: #080d1a !important;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    padding: 11px 20px;
+    margin: 5px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background: var(--primary-hover) !important;
+    color: white !important;
+
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(99, 102, 241, 0.25);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* =========================================
+   5. MAIN PAGE BUTTONS
+========================================= */
+
+#loginButton {
+    background: #6366f1 !important;
+    color: white !important;
+}
+
+#getPostsButton {
+    background: #0891b2 !important;
+    color: white !important;
+}
+
+#addPostButton {
+    background: #059669 !important;
+    color: white !important;
+}
+
+#loginButton:hover {
+    background: #4f46e5 !important;
+}
+
+#getPostsButton:hover {
+    background: #0e7490 !important;
+}
+
+#addPostButton:hover {
+    background: #047857 !important;
+}
+
+
+/* =========================================
+   6. FORMS
+========================================= */
+
+form {
+    width: 100%;
+    max-width: 550px;
+
+    background: var(--surface) !important;
+
+    padding: 28px;
+    margin: 20px 0;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    box-shadow: var(--shadow);
+}
+
+form label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--text-primary) !important;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   7. INPUTS
+========================================= */
+
+input,
+textarea,
+select {
+    display: block;
+    width: 100%;
+
+    padding: 13px 15px;
+    margin-bottom: 20px;
+
+    background: #0b1220 !important;
+    color: var(--text-primary) !important;
+
+    border: 1px solid var(--border) !important;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary) !important;
+
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+select {
+    cursor: pointer;
+}
+
+option {
+    background: var(--surface);
+    color: var(--text-primary);
+}
+
+
+/* =========================================
+   8. FORM SUBMIT BUTTONS
+========================================= */
+
+form button {
+    width: 100%;
+    margin: 5px 0 0;
+    padding: 13px;
+}
+
+
+/* =========================================
+   9. CHECKBOXES & RADIO
+========================================= */
+
+input[type="checkbox"],
+input[type="radio"] {
+    display: inline-block;
+
+    width: auto;
+    margin: 0 8px 0 0;
+
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+
+/* =========================================
+   10. OUTPUT CONTAINER
+========================================= */
+
+#output {
+    width: 100%;
+
+    background: var(--surface) !important;
+    color: var(--text-primary) !important;
+
+    margin-top: 30px;
+    padding: 30px;
+
+    min-height: 120px;
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    box-shadow: var(--shadow);
+
+    overflow-wrap: anywhere;
+}
+
+#output h1 {
+    margin-bottom: 25px;
+}
+
+#output h2,
+#output h3 {
+    margin-top: 10px;
+}
+
+#output p {
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   11. POSTS LIST
+========================================= */
+
+/* Every post paragraph becomes a card */
+
+#output > p {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    background: var(--surface-light);
+
+    padding: 18px 20px;
+    margin: 12px 0;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    color: var(--text-primary);
+
+    transition: all 0.2s ease;
+}
+
+#output > p:hover {
+    background: var(--surface-hover);
+    border-color: #475569;
+
+    transform: translateX(3px);
+}
+
+
+/* =========================================
+   12. POST ACTION LINKS
+========================================= */
+
+#output a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 12px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-decoration: none !important;
+    cursor: pointer !important;
+
+    transition: all 0.2s ease;
+}
+
+/* SHOW */
+
+#output a#show {
+    background: rgba(34, 211, 238, 0.12) !important;
+    color: #22d3ee !important;
+}
+
+#output a#show:hover {
+    background: rgba(34, 211, 238, 0.25) !important;
+}
+
+
+/* EDIT */
+
+#output a#edit {
+    background: var(--success-bg) !important;
+    color: var(--success) !important;
+}
+
+#output a#edit:hover {
+    background: rgba(52, 211, 153, 0.25) !important;
+}
+
+
+/* DELETE */
+
+#output a#delete {
+    background: var(--danger-bg) !important;
+    color: var(--danger) !important;
+}
+
+#output a#delete:hover {
+    background: rgba(251, 113, 133, 0.25) !important;
+}
+
+
+/* =========================================
+   13. OUTPUT FORMS
+========================================= */
+
+#output form {
+    background: var(--surface-light) !important;
+
+    max-width: 600px;
+
+    margin: 20px 0;
+    padding: 28px;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    box-shadow: none;
+}
+
+
+/* =========================================
+   14. SHOW POST
+========================================= */
+
+#output h2 {
+    color: var(--primary) !important;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+#output h2 + p {
+    background: var(--surface-light);
+
+    padding: 20px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    color: var(--text-secondary);
+
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   15. TABLES
+========================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+
+    margin: 20px 0;
+
+    background: var(--surface);
+    border-radius: var(--radius);
+
+    overflow: hidden;
+}
+
+th, td {
+    padding: 14px 16px;
+
+    text-align: left;
+
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: var(--surface-light);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+td {
+    color: var(--text-secondary);
+}
+
+tr:hover {
+    background: var(--surface-hover);
+}
+
+
+/* =========================================
+   16. LINKS
+========================================= */
+
+a {
+    color: #22d3ee;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+a:hover {
+    color: var(--primary);
+}
+
+
+/* =========================================
+   17. LISTS
+========================================= */
+
+ul, ol {
+    padding-left: 25px;
+    margin-bottom: 15px;
+}
+
+li {
+    color: var(--text-secondary);
+    margin-bottom: 7px;
+}
+
+
+/* =========================================
+   18. HORIZONTAL RULE
+========================================= */
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+}
+
+
+/* =========================================
+   19. SELECTION
+========================================= */
+
+::selection {
+    background: var(--primary);
+    color: #080d1a;
+}
+
+
+/* =========================================
+   20. SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+
+/* =========================================
+   21. FOCUS ACCESSIBILITY
+========================================= */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   22. RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    #output {
+        padding: 18px;
+    }
+
+    #output > p {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #output a {
+        padding: 7px 12px;
+    }
+
+    form {
+        padding: 18px;
+    }
+
+    button {
+        padding: 10px 15px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th, td {
+        padding: 10px;
+    }
+}

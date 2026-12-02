@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>SPA blog post</title>
-    @vite(['resources/js/app.js','resources/js/spa.js','resources/js/spa-html.js'])
+    @vite(['resources/css/spa.css','resources/js/app.js','resources/js/spa.js','resources/js/spa-html.js'])
 </head>
 <body>
     <h1>Posts</h1>
