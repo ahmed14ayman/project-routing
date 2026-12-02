@@ -2,6 +2,7 @@ const loginButton = document.getElementById('loginButton');
 const getPostsButton = document.getElementById('getPostsButton');
 const addPostButton = document.getElementById('addPostButton');
 const outputDev = document.getElementById('output');
+import axios from 'axios';
 import {loginForm} from './spa-html';
 import {post} from './spa-html';
 import {addPostForm} from './spa-html';
@@ -38,14 +39,35 @@ function showPost(id){
 }
 
 function editPost(id){
-    outputDev.innerHTML = 'edit '+id;
-}
+    const formData = new FormData(document.getElementById('editPostForm'))
+    formData.append('_method', 'PUT');
+    axios.post('/api/posts/'+id,formData)
+        .then(response =>{
+            
+        })
+        .catch(error=>{
+            console.log(error.response.data)
+            outputDev.innerHTML = error.response.data.message
+        })
+        
+    }
+    
+    
 function deletePost(id){
     outputDev.innerHTML = 'delete '+id;
 }
 
 function addPost(){
-    outputDev.innerHTML = 'new post add'
+    const formData = new FormData(document.getElementById('addPostForm'));
+    axios.post('/api/posts',formData)
+        .then(response =>{
+            getPostsButton.click();
+        }) 
+        .catch(error=>{
+            console.log(error.response.data)
+            
+        })
+        
 }
 
 loginButton.addEventListener('click',function(){
@@ -80,8 +102,10 @@ document.body.addEventListener('click',function(event){
             showPost(id);
         }
         else if(event.target.id === 'edit'){
-            outputDev.innerHTML = editPostForm(id) ;
-            document.getElementById('')
+            outputDev.innerHTML = editPostForm ;
+            document.getElementById('submitEdtiButton').addEventListener('click',function(){
+                editPost(id)
+            })
             
         }
         else if(event.target.id === 'delete'){
@@ -93,7 +117,7 @@ document.body.addEventListener('click',function(event){
 
 addPostButton.addEventListener('click',function(){
     outputDev.innerHTML = addPostForm ;
-    document.getElementById('add-post-button').addEventListener('click',function(){
+    document.getElementById('submitPostButton').addEventListener('click',function(){
         addPost();
     })
 });

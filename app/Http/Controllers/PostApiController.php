@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Resources\PostResource;
 use App\Models\Post;
+use GuzzleHttp\Psr7\Response;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -30,7 +31,11 @@ class PostApiController extends Controller implements HasMiddleware
      */
     public function store(Request $request)
     {
-        //
+        $post = new Post;
+        $post->title = $request->title ;
+        $post->content = $request->content;
+        $post->save();
+        return new PostResource($post); 
     }
 
     /**
@@ -45,9 +50,13 @@ class PostApiController extends Controller implements HasMiddleware
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Post $post)
     {
-        //
+        if($request->user()->id !== $post->user_id){
+            return response()->json([
+            'message' => 'You can update your post only'
+        ], 403);
+        }
     }
 
     /**
