@@ -16,10 +16,13 @@ Route::get('spa-auth',function(){
 });
 Route::get('sanctum-token',function($request){
     $request->validate([
-        'email' => 'require|email',
-        'password' => 'require',
-        'phone_type' => 'apple'
+        'email' => 'required|email',
+        'password' => 'required',
+        'device_name' => 'required'
     ]);
-    $user = User::where()
+    $user = User::where('email',$request->email)->first();
+
+    if(!$user || !  )
+
     return $user->createToken($request->device_name)->plainTextToken;
 });
