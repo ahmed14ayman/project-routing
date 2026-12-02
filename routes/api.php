@@ -16,7 +16,7 @@ Route::apiResource('posts',PostApiController::class);
 Route::get('spa-auth',function(){
     return view('testViews.spa-auth.index');
 });
-Route::get('sanctum-token',function($request){
+Route::post('/sanctum/token',function(Request $request){ //http://127.0.0.1:8080/api/sanctum/token
     $request->validate([
         'email' => 'required|email',
         'password' => 'required',

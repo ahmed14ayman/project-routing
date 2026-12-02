@@ -47,7 +47,7 @@ function editPost(id){
         })
         .catch(error=>{
             console.log(error.response.data)
-            outputDev.innerHTML = error.response.data.message
+            outputDev.innerHTML = `somthing went wrong .`+error.response.data.message
         })
         
     }
@@ -57,6 +57,10 @@ function deletePost(id){
     axios.delete('/api/posts/'+id)
         .then(response=>{
             getPostsButton.click();
+        }) 
+        .catch(error=>{
+            console.log(error.response.data)
+            outputDev.innerHTML = `somthing went wrong .`+error.response.data.message
         })
 }
 
