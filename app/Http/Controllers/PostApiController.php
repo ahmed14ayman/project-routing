@@ -13,7 +13,7 @@ class PostApiController extends Controller implements HasMiddleware
     public static function middleware() : array 
     {
         return [
-            new Middleware('auth:sanctum',except: ['index',])
+            new Middleware('auth:sanctum',except: ['index','show'])
         ];
     }
     /**
@@ -36,9 +36,10 @@ class PostApiController extends Controller implements HasMiddleware
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Post $post)
     {
         
+        return new PostResource($post); 
     }
 
     /**

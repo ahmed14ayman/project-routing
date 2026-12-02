@@ -23,11 +23,20 @@ function loginUser(){
 }
 
 function showPost(id){
-    axios.get('api/posts/'+id)
+    axios.get('/api/posts/'+id)
         .then(response =>{
-
+                return response.data.data
+        })
+        .then(post =>{
+            outputDev.innerHTML = `<h2>${post.title}</h2>
+            <p>${post.content}</p> `
+        })
+        .catch(error =>{
+            console.log(error)
+            outputDev.innerHTML = 'something went wrong'
         })
 }
+
 function editPost(id){
     outputDev.innerHTML = 'edit '+id;
 }
@@ -71,7 +80,9 @@ document.body.addEventListener('click',function(event){
             showPost(id);
         }
         else if(event.target.id === 'edit'){
-            editPost(id)
+            outputDev.innerHTML = editPostForm(id) ;
+            document.getElementById('')
+            
         }
         else if(event.target.id === 'delete'){
             deletePost(id)
