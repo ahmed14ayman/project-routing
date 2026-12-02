@@ -63,12 +63,14 @@ function addPost(){
         .then(response =>{
             getPostsButton.click();
         }) 
-        .catch(error=>{
-            console.log(error.response.data)
-            
-        })
+          .catch(error=>{
+            console.error('Add Post error:',error);
+            outputDiv.innerHTML = '<p>Error adding post. Please try again.</p>';
+        }) 
+    }
+    
         
-}
+
 
 loginButton.addEventListener('click',function(){
     outputDev.innerHTML = loginForm ;
