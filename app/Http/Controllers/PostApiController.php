@@ -59,14 +59,17 @@ class PostApiController extends Controller implements HasMiddleware
             'message' => 'You can update your post only'
         ], 403);
         }
-        $post->update()
+        $post->update($request->only('title','content'));
+
+         return new PostResource($post); 
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Post $post)
     {
-        //
+        $post->delete();
+        return new PostResource($post);
     }
 }

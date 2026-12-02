@@ -13,3 +13,4 @@ Route::apiResource('posts',PostApiController::class);
 Route::get('spa-auth',function(){
     return view('testViews.spa-auth.index');
 });
+

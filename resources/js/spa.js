@@ -43,7 +43,7 @@ function editPost(id){
     formData.append('_method', 'PUT');
     axios.post('/api/posts/'+id,formData)
         .then(response =>{
-            
+            getPostsButton.click();
         })
         .catch(error=>{
             console.log(error.response.data)
@@ -54,7 +54,10 @@ function editPost(id){
     
     
 function deletePost(id){
-    outputDev.innerHTML = 'delete '+id;
+    axios.delete('/api/posts/'+id)
+        .then(response=>{
+            getPostsButton.click();
+        })
 }
 
 function addPost(){
