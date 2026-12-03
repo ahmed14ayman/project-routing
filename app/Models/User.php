@@ -74,12 +74,12 @@ class User extends Authenticatable
         );
     }
 
-    protected function password(): Attribute 
-    {
-        return Attribute::make(
-            set: fn(string $value) => Hash::make($value) // set: A mutator transforms an Eloquent attribute value when it is set
-        );
-    }
+    // protected function password(): Attribute 
+    // {
+    //     return Attribute::make(
+    //         set: fn(string $value) => Hash::make($value) // set: A mutator transforms an Eloquent attribute value when it is set
+    //     );
+    // }
 
     /**
      * Get the user's initials
